@@ -1,0 +1,29 @@
+# ============================================================
+# Exact versions confirmed working on Python 3.12.3
+# DO NOT upgrade individually — these are co-pinned for compatibility
+# ============================================================
+
+# LangChain / LangGraph stack
+langchain-core==1.1.1
+langchain==1.1.2
+langgraph==1.0.10
+langgraph-prebuilt==1.0.10
+
+# Ollama native client — proper tool-call support (replaces langchain-openai shim)
+langchain-ollama==1.0.0
+
+# Pydantic (required by langchain-core 1.1.x)
+pydantic==2.12.5
+ormsgpack==1.12.2
+
+# Google Cloud
+google-cloud-bigquery==3.42.0
+google-auth==2.55.0
+db-dtypes==1.7.0
+
+# Data
+pandas==2.1.4
+
+# Utilities
+python-dotenv==1.2.1
+tabulate==0.9.0

@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is the total revenue by month?",
+    "sql": "SELECT FORMAT_TIMESTAMP('%Y-%m', created_at) AS month, SUM(sale_price) AS total_revenue FROM `bigquery-public-data.thelook_ecommerce.order_items` WHERE status NOT IN ('Cancelled', 'Returned') GROUP BY month ORDER BY month;",
+    "explanation": "Calculates the total revenue grouped by month, excluding cancelled and returned orders."
+  },
+  {
+    "question": "Who are the top 5 customers by lifetime value?",
+    "sql": "SELECT u.id AS user_id, u.first_name, u.last_name, SUM(oi.sale_price) AS lifetime_value FROM `bigquery-public-data.thelook_ecommerce.users` u JOIN `bigquery-public-data.thelook_ecommerce.order_items` oi ON u.id = oi.user_id WHERE oi.status NOT IN ('Cancelled', 'Returned') GROUP BY u.id, u.first_name, u.last_name ORDER BY lifetime_value DESC LIMIT 5;",
+    "explanation": "Finds the top 5 customers with the highest total purchase amount over their lifetime."
+  },
+  {
+    "question": "What is the average order value (AOV)?",
+    "sql": "SELECT SUM(sale_price) / COUNT(DISTINCT order_id) AS average_order_value FROM `bigquery-public-data.thelook_ecommerce.order_items` WHERE status NOT IN ('Cancelled', 'Returned');",
+    "explanation": "Calculates the Average Order Value by dividing total revenue by the number of unique completed orders."
+  },
+  {
+    "question": "Which product category has the highest sales?",
+    "sql": "SELECT p.category, SUM(oi.sale_price) AS total_sales FROM `bigquery-public-data.thelook_ecommerce.order_items` oi JOIN `bigquery-public-data.thelook_ecommerce.products` p ON oi.product_id = p.id WHERE oi.status NOT IN ('Cancelled', 'Returned') GROUP BY p.category ORDER BY total_sales DESC LIMIT 1;",
+    "explanation": "Identifies the product category that generated the most revenue."
+  }
+]
